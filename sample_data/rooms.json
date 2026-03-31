@@ -1,0 +1,28 @@
+{
+  "rooms": [
+    {
+      "id": "R1",
+      "room_name": "Room A",
+      "capacity": 20,
+      "type": "classroom"
+    },
+    {
+      "id": "R2",
+      "room_name": "Room B",
+      "capacity": 20,
+      "type": "classroom"
+    },
+    {
+      "id": "R3",
+      "room_name": "Room C",
+      "capacity": 20,
+      "type": "classroom"
+    },
+    {
+      "id": "R4",
+      "room_name": "Room D",
+      "capacity": 20,
+      "type": "classroom"
+    }
+  ]
+}

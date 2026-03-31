@@ -1,0 +1,166 @@
+{
+  "class_groups": [
+    {
+      "id": "G1",
+      "class_name": "Semester 1 - Group A",
+      "student_count": 18,
+      "subjects": [
+        {
+          "subject_id": "CS101",
+          "sessions_per_week": 2
+        },
+        {
+          "subject_id": "MTH101",
+          "sessions_per_week": 2
+        },
+        {
+          "subject_id": "ENG101",
+          "sessions_per_week": 1
+        },
+        {
+          "subject_id": "NET201",
+          "sessions_per_week": 1
+        },
+        {
+          "subject_id": "DB301",
+          "sessions_per_week": 1
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "class_name": "Semester 1 - Group B",
+      "student_count": 20,
+      "subjects": [
+        {
+          "subject_id": "CS101",
+          "sessions_per_week": 2
+        },
+        {
+          "subject_id": "MTH101",
+          "sessions_per_week": 1
+        },
+        {
+          "subject_id": "ENG101",
+          "sessions_per_week": 1
+        },
+        {
+          "subject_id": "COM201",
+          "sessions_per_week": 1
+        },
+        {
+          "subject_id": "NET201",
+          "sessions_per_week": 2
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "class_name": "Semester 2 - Group A",
+      "student_count": 17,
+      "subjects": [
+        {
+          "subject_id": "SE201",
+          "sessions_per_week": 2
+        },
+        {
+          "subject_id": "STA201",
+          "sessions_per_week": 2
+        },
+        {
+          "subject_id": "COM201",
+          "sessions_per_week": 1
+        },
+        {
+          "subject_id": "DB301",
+          "sessions_per_week": 1
+        },
+        {
+          "subject_id": "SEC302",
+          "sessions_per_week": 1
+        }
+      ]
+    },
+    {
+      "id": "G4",
+      "class_name": "Semester 2 - Group B",
+      "student_count": 16,
+      "subjects": [
+        {
+          "subject_id": "SE201",
+          "sessions_per_week": 2
+        },
+        {
+          "subject_id": "STA201",
+          "sessions_per_week": 1
+        },
+        {
+          "subject_id": "PRJ301",
+          "sessions_per_week": 2
+        },
+        {
+          "subject_id": "DB301",
+          "sessions_per_week": 1
+        },
+        {
+          "subject_id": "DS302",
+          "sessions_per_week": 1
+        }
+      ]
+    },
+    {
+      "id": "G5",
+      "class_name": "Semester 3 - Group A",
+      "student_count": 19,
+      "subjects": [
+        {
+          "subject_id": "DS302",
+          "sessions_per_week": 2
+        },
+        {
+          "subject_id": "SEC302",
+          "sessions_per_week": 2
+        },
+        {
+          "subject_id": "PRJ301",
+          "sessions_per_week": 1
+        },
+        {
+          "subject_id": "OS401",
+          "sessions_per_week": 1
+        },
+        {
+          "subject_id": "CLD401",
+          "sessions_per_week": 1
+        }
+      ]
+    },
+    {
+      "id": "G6",
+      "class_name": "Semester 4 - Group A",
+      "student_count": 15,
+      "subjects": [
+        {
+          "subject_id": "AI401",
+          "sessions_per_week": 2
+        },
+        {
+          "subject_id": "OS401",
+          "sessions_per_week": 2
+        },
+        {
+          "subject_id": "CLD401",
+          "sessions_per_week": 1
+        },
+        {
+          "subject_id": "SEC302",
+          "sessions_per_week": 1
+        },
+        {
+          "subject_id": "PRJ301",
+          "sessions_per_week": 1
+        }
+      ]
+    }
+  ]
+}

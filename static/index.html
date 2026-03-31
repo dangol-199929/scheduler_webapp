@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academic Scheduler</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar panel">
+        <div class="title-block">
+          <div class="title-copy">
+            <h1 id="weekTitle">Week 7 - Sep 9-13, 2025</h1>
+            <p id="statusText">Loading schedule...</p>
+          </div>
+          <div class="nav-actions">
+            <button class="ghost-btn" id="todayBtn">Today</button>
+            <button class="ghost-btn" id="regenerateBtn">Regenerate</button>
+            <button class="ghost-btn" id="undoBtn">Undo</button>
+            <a class="ghost-btn" href="/api/export/excel">Export Excel</a>
+            <a class="ghost-btn" href="/api/export/ical">Export iCal</a>
+          </div>
+        </div>
+        <div class="toolbar-row">
+          <div class="filters-wrap">
+            <label class="field compact">
+              <span>View by</span>
+              <select id="viewBySelect"></select>
+            </label>
+            <label class="field compact">
+              <span>Show</span>
+              <select id="filterSelect"></select>
+            </label>
+            <div class="segmented" id="viewModeTabs">
+              <button data-mode="week" class="active">Week</button>
+              <button data-mode="semester">Semester</button>
+            </div>
+          </div>
+          <div class="toolbar-row right">
+            <details class="upload-panel">
+              <summary>Load data</summary>
+              <div class="upload-grid">
+                <label class="field"><span>Teachers</span><input type="file" id="teachersFile" /></label>
+                <label class="field"><span>Classes</span><input type="file" id="classesFile" /></label>
+                <label class="field"><span>Rooms</span><input type="file" id="roomsFile" /></label>
+                <div class="upload-actions">
+                  <button id="uploadGenerateBtn">Generate from files</button>
+                  <button id="sampleGenerateBtn" class="ghost-btn">Use sample data</button>
+                </div>
+              </div>
+            </details>
+            <button class="primary-btn" id="newSessionBtn">+ New session</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-grid">
+        <section class="calendar-panel panel">
+          <div class="legend-row" id="filterChips"></div>
+          <div id="weekView" class="week-view"></div>
+          <div id="semesterView" class="semester-view hidden"></div>
+        </section>
+
+        <aside class="sidebar panel">
+          <div class="sidebar-header">
+            <h2>Conflicts</h2>
+            <span id="conflictCount">0 issues</span>
+          </div>
+          <div class="lock-hint" id="lockHint"></div>
+          <div class="conflict-list" id="conflictList"></div>
+        </aside>
+      </main>
+    </div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <div class="drawer" id="editorDrawer">
+      <div class="drawer-header">
+        <h2 id="drawerTitle">Edit session</h2>
+        <button class="icon-btn" id="closeDrawerBtn">x</button>
+      </div>
+      <div class="drawer-body">
+        <div class="drawer-conflict" id="drawerConflict"></div>
+        <form id="slotForm">
+          <div class="field"><span>Subject</span><select name="subject_id" id="subjectSelect"></select></div>
+          <div class="field"><span>Class group</span><select name="class_id" id="classSelect"></select></div>
+          <div class="field"><span>Teacher</span><select name="teacher_id" id="teacherSelect"></select></div>
+          <div class="form-row">
+            <div class="field"><span>Day</span><select name="day" id="daySelect"></select></div>
+            <div class="field"><span>Time slot</span><select name="time_start" id="timeSelect"></select></div>
+          </div>
+          <div class="field"><span>Room</span><select name="room_id" id="roomSelect"></select></div>
+          <div class="field"><span>Applies to</span>
+            <div class="pill-group" id="scopeGroup">
+              <label><input type="radio" name="recurrence_scope" value="this_session_only" checked /> This session only</label>
+              <label><input type="radio" name="recurrence_scope" value="this_and_future" /> This + all future</label>
+              <label><input type="radio" name="recurrence_scope" value="entire_semester" /> Entire semester</label>
+            </div>
+          </div>
+          <div class="field"><span>Colour tag</span><div class="color-row" id="colorRow"></div><input type="hidden" name="color_tag" id="colorTagInput" value="blue" /></div>
+          <label class="toggle-row"><input type="checkbox" name="locked" id="lockedInput" /> Session is locked and will stay fixed during re-scheduling</label>
+          <div class="field"><span>Notes</span><textarea name="notes" id="notesInput" rows="4" placeholder="Optional notes, setup requirements, or reminders"></textarea></div>
+        </form>
+      </div>
+      <div class="drawer-footer">
+        <button class="ghost-btn" id="cancelDrawerBtn">Cancel</button>
+        <button class="danger-link" id="deleteBtn">Delete</button>
+        <button class="ghost-btn" id="toggleLockBtn">Lock / Unlock</button>
+        <button class="primary-btn" id="saveBtn">Save changes</button>
+      </div>
+    </div>
+
+    <button class="chat-fab hidden" id="chatFabBtn" type="button" aria-label="Open chat">AI</button>
+
+    <div class="chat-drawer panel" id="chatDrawer">
+      <div class="chat-header">
+        <h3>Chat assistant</h3>
+        <button class="ghost-btn small" id="toggleChatBtn">Collapse</button>
+      </div>
+      <div class="chat-log" id="chatLog"></div>
+      <form class="chat-form" id="chatForm">
+        <input id="chatInput" type="text" placeholder="Try: move all of Dr. Sarah Kim's friday classes to thursday" />
+        <button class="primary-btn" type="submit">Send</button>
+      </form>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
